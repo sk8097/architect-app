@@ -1,0 +1,12 @@
+# Architect App
+
+A production-ready residential architectural plan generator built with Flutter.
+
+## Quick Start
+
+```bash
+flutter pub get
+flutter run
+```
+
+See [README.md](README.md) for complete documentation.
