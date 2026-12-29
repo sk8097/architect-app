@@ -14,17 +14,24 @@ class ArchitecturalPlanPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final W = plan.plot.width;
     final D = plan.plot.depth;
-    final pad = plan.render.paddingMm;
-    final header = 650.0;
-    final footer = 450.0;
-    final side = 700.0;
 
-    final ox = pad + 250;
-    final oy = pad + header;
+    // Calculate scale to fit in available size
+    final availableWidth = size.width * 0.8;
+    final availableHeight = size.height * 0.6;
+    final scaleX = availableWidth / W;
+    final scaleY = availableHeight / D;
+    final fitScale = scaleX < scaleY ? scaleX : scaleY;
+
+    final pad = 100.0;
+    final header = 150.0;
+    final footer = 100.0;
+
+    final ox = (size.width - W * fitScale) / 2;
+    final oy = header;
 
     // Helper functions for coordinate transformation
-    double sx(double x) => ox + x;
-    double sy(double y) => oy + D - y;
+    double sx(double x) => ox + (x * fitScale);
+    double sy(double y) => oy + (D - y) * fitScale;
 
     // Colors
     final bgColor = _parseColor(plan.render.backgroundColor);
@@ -41,9 +48,9 @@ class ArchitecturalPlanPainter extends CustomPainter {
     // Title
     _drawText(
       canvas,
-      '${plan.project.plotLabel} — ${plan.project.bhk}BHK FLOOR PLAN',
-      Offset(size.width / 2, 190),
-      fontSize: 180,
+      '${plan.project.plotLabel} — ${plan.project.bhk}BHK',
+      Offset(size.width / 2, 40),
+      fontSize: 32,
       color: const Color(0xFF111827),
       bold: true,
       center: true,
@@ -52,9 +59,9 @@ class ArchitecturalPlanPainter extends CustomPainter {
     // Subtitle
     _drawText(
       canvas,
-      '${plan.project.facing} FACING • ${W.toInt()} × ${D.toInt()} mm • CONCEPT DRAFT',
-      Offset(size.width / 2, 395),
-      fontSize: 90,
+      '${plan.project.facing} FACING • CONCEPT DRAFT',
+      Offset(size.width / 2, 80),
+      fontSize: 16,
       color: const Color(0xFF374151),
       center: true,
     );
