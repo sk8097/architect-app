@@ -42,15 +42,15 @@ class ArchitecturalPlanPainter extends CustomPainter {
     // Background
     canvas.drawRect(
       Rect.fromLTWH(0, 0, size.width, size.height),
-      Paint()..color = bgColor,
+      Paint()..color = Colors.white,
     );
 
-    // Title
+    // Title (smaller, cleaner)
     _drawText(
       canvas,
-      '${plan.project.plotLabel} — ${plan.project.bhk}BHK',
-      Offset(size.width / 2, 40),
-      fontSize: 32,
+      '${plan.project.bhk}BHK - ${plan.project.plotLabel}',
+      Offset(size.width / 2, 30),
+      fontSize: 24,
       color: const Color(0xFF111827),
       bold: true,
       center: true,
@@ -59,21 +59,21 @@ class ArchitecturalPlanPainter extends CustomPainter {
     // Subtitle
     _drawText(
       canvas,
-      '${plan.project.facing} FACING • CONCEPT DRAFT',
-      Offset(size.width / 2, 80),
-      fontSize: 16,
-      color: const Color(0xFF374151),
+      '${plan.project.facing} FACING',
+      Offset(size.width / 2, 60),
+      fontSize: 14,
+      color: const Color(0xFF6B7280),
       center: true,
     );
 
     // Plot boundary
     canvas.drawRect(
-      Rect.fromLTWH(sx(0), sy(D), W, D),
+      Rect.fromLTWH(sx(0), sy(D), W * fitScale, D * fitScale),
       Paint()
         ..color = Colors.transparent
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 18
-        ..color = const Color(0xFF6B7280),
+        ..strokeWidth = 2
+        ..color = const Color(0xFFD1D5DB),
     );
 
     // Walls
@@ -198,30 +198,17 @@ class ArchitecturalPlanPainter extends CustomPainter {
         dashSpace: 45,
       );
 
-      // Room label
+      // Room label (smaller text for mobile)
       final cx = room.textXY?[0] ?? (x1 + x2) / 2;
       final cy = room.textXY?[1] ?? (y1 + y2) / 2;
 
       _drawText(
         canvas,
         room.label,
-        Offset(sx(cx), sy(cy) - 20),
-        fontSize: 92,
+        Offset(sx(cx), sy(cy)),
+        fontSize: 18 * fitScale / 10,
         color: const Color(0xFF111827),
         bold: true,
-        center: true,
-      );
-
-      // Room dimensions
-      final dims = room.expectedDimensions;
-      final dimText = '${dims?['width']?.toInt() ?? (x2 - x1).toInt()} × '
-          '${dims?['depth']?.toInt() ?? (y2 - y1).toInt()} mm';
-      _drawText(
-        canvas,
-        dimText,
-        Offset(sx(cx), sy(cy) + 105),
-        fontSize: 68,
-        color: const Color(0xFF374151),
         center: true,
       );
     }
