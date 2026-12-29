@@ -374,7 +374,7 @@ class _PlanPainter extends CustomPainter {
       textDirection: TextDirection.ltr,
     );
     nPainter.layout();
-    nPainter.paint(canvas, Offset(arrowX - 4, arrowY + 20));
+    nPainter.paint(canvas, Offset(arrowX - 4, arrowY.toDouble() + 20));
   }
 
   @override

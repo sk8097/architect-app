@@ -1,3 +1,5 @@
+import 'room_model.dart';
+
 class ProgramModel {
   List<RoomModel> rooms;
 
