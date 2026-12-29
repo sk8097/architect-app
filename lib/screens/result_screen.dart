@@ -352,7 +352,7 @@ class _PlanPainter extends CustomPainter {
 
     // North arrow
     final arrowX = size.width - 20;
-    final arrowY = 20;
+    final arrowY = 20.0;
     final arrowPaint = Paint()
       ..color = AppTheme.accent
       ..style = PaintingStyle.fill;
