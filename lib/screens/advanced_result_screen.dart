@@ -181,7 +181,7 @@ class AdvancedResultScreen extends StatelessWidget {
     int bedrooms = 0;
     for (final room in program.rooms) {
       if (room.name.toLowerCase().contains('bedroom')) {
-        bedrooms += room.count;
+        bedrooms += room.count as int;
       }
     }
     return bedrooms;
