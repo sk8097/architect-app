@@ -42,8 +42,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  assets:
-    - assets/
+  # Commented out until icons are generated
+  # assets:
+  #   - assets/
 
 flutter_launcher_icons:
   android: true
