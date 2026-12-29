@@ -7,6 +7,7 @@ import 'screens/site_screen.dart';
 import 'screens/building_screen.dart';
 import 'screens/program_screen.dart';
 import 'screens/result_screen.dart';
+import 'screens/advanced_result_screen.dart';
 import 'utils/theme.dart';
 
 void main() {
@@ -127,7 +128,7 @@ class MainScreen extends StatelessWidget {
       case 4:
         return const ProgramScreen();
       case 5:
-        return const ResultScreen();
+        return const AdvancedResultScreen();
       default:
         return const HomeScreen();
     }
