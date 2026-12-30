@@ -285,92 +285,9 @@ class ArchitecturalPlanPainter extends CustomPainter {
       }
     }
 
-    // Overall dimensions
-    final dimPaint = Paint()
-      ..color = const Color(0xFF374151)
-      ..strokeWidth = 12;
-
-    final dy = oy + D + 250;
-    canvas.drawLine(Offset(sx(0), dy), Offset(sx(W), dy), dimPaint);
-    for (final x in [0.0, W]) {
-      canvas.drawLine(Offset(sx(x), dy - 70), Offset(sx(x), dy + 70), dimPaint);
-    }
-    _drawText(
-      canvas,
-      '${W.toInt()} mm (${(W / 304.8).toStringAsFixed(1)} ft)',
-      Offset(sx(W / 2), dy - 30),
-      fontSize: 90,
-      color: const Color(0xFF111827),
-      center: true,
-    );
-
-    final dx = ox - 250;
-    final my = oy + D / 2;
-    canvas.drawLine(Offset(dx, oy), Offset(dx, oy + D), dimPaint);
-    for (final y in [0.0, D]) {
-      canvas.drawLine(Offset(dx - 70, sy(y)), Offset(dx + 70, sy(y)), dimPaint);
-    }
-
-    canvas.save();
-    canvas.translate(dx - 35, my);
-    canvas.rotate(-math.pi / 2);
-    _drawText(
-      canvas,
-      '${D.toInt()} mm (${(D / 304.8).toStringAsFixed(1)} ft)',
-      Offset.zero,
-      fontSize: 90,
-      color: const Color(0xFF111827),
-      center: true,
-    );
-    canvas.restore();
-
-    // North arrow
-    final nx = ox + W + 300;
-    final ny = oy + 650;
-    _drawText(
-      canvas,
-      'N',
-      Offset(nx, ny - 100),
-      fontSize: 130,
-      color: const Color(0xFF111827),
-      bold: true,
-      center: true,
-    );
-
-    final arrowPath = Path()
-      ..moveTo(nx, ny - 70)
-      ..lineTo(nx - 60, ny + 60)
-      ..lineTo(nx, ny + 30)
-      ..lineTo(nx + 60, ny + 60)
-      ..close();
-
-    canvas.drawPath(arrowPath, Paint()..color = accentColor);
-    canvas.drawPath(
-      arrowPath,
-      Paint()
-        ..color = const Color(0xFF111827)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 8,
-    );
-
-    // Footer
-    _drawText(
-      canvas,
-      'CONCEPT ONLY • Verify room access, openings, setbacks and local rules.',
-      Offset(size.width / 2, size.height - 190),
-      fontSize: 70,
-      color: const Color(0xFF7F1D1D),
-      center: true,
-    );
-
-    _drawText(
-      canvas,
-      plan.project.branding,
-      Offset(size.width / 2, size.height - 60),
-      fontSize: 80,
-      color: const Color(0xFF374151),
-      center: true,
-    );
+    // Overall dimensions - REMOVED for mobile clarity
+    // North arrow - REMOVED for mobile clarity
+    // Footer - REMOVED for mobile clarity
   }
 
   void _drawText(
